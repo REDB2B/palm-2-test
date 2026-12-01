@@ -1,1350 +1,317 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>PANTHEON GROUP — Performance Media Buying & Infrastructure</title>
-  <meta name="description" content="Закрытая performance-команда по Google Ads. Полный цикл инфраструктуры: фарм аккаунтов, клоакинг, разработка Telegram-воронок и масштабирование офферов.">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-/* ==========================================================================
-   PANTHEON GROUP — ASYMMETRIC B2B PERFORMANCE LAYOUT
-   Modern Non-Template Split Screen & Dynamic Sidebar Architecture
-   ========================================================================== */
-
-:root {
-  --bg-deep: #080a0e;
-  --bg-surface: #0e121a;
-  --bg-card: #131822;
-  --bg-card-hover: #18202e;
-  
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-focus: rgba(59, 130, 246, 0.45);
-  --border-glow: rgba(59, 130, 246, 0.2);
-
-  --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  
-  --accent-blue: #3b82f6;
-  --accent-blue-hover: #2563eb;
-  --accent-cyan: #06b6d4;
-  --accent-emerald: #10b981;
-
-  --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --transition: all 0.22s ease;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background-color: var(--bg-deep);
-  color: var(--text-primary);
-  font-family: var(--font-main);
-  font-size: 16px;
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Background Architecture */
-.bg-grid {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 48px 48px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambient-light {
-  position: fixed;
-  width: 700px;
-  height: 700px;
-  top: -200px;
-  left: -100px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 65%);
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambient-light-2 {
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  bottom: 0;
-  right: -100px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
-  filter: blur(140px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.container {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 0 28px;
-  position: relative;
-  z-index: 1;
-}
-
-/* Typography */
-h1, h2, h3, h4 {
-  color: var(--text-primary);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-}
-
-p {
-  color: var(--text-secondary);
-}
-
-/* Header */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(8, 10, 14, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 16px 0;
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.logo-badge {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  font-weight: 900;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-}
-
-.logo-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.logo-name {
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #fff;
-  line-height: 1.1;
-}
-
-.logo-tag {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 500;
-  font-family: var(--font-mono);
-}
-
-.header-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.76rem;
-  background: #0f131a;
-  border: 1px solid var(--border-subtle);
-  padding: 6px 14px;
-  border-radius: 30px;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-}
-
-.header-status strong {
-  color: var(--accent-emerald);
-}
-
-.status-indicator {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 8px var(--accent-emerald);
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: var(--transition);
-  font-family: var(--font-main);
-  border-radius: var(--radius-sm);
-}
-
-.btn-sm {
-  padding: 8px 16px;
-  font-size: 0.85rem;
-}
-
-.btn-lg {
-  padding: 16px 30px;
-  font-size: 0.95rem;
-  letter-spacing: 0.02em;
-}
-
-.btn-primary {
-  background: var(--accent-blue);
-  color: #ffffff;
-  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
-}
-
-.btn-primary:hover {
-  background: var(--accent-blue-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
-}
-
-.btn-arrow {
-  transition: transform 0.2s ease;
-}
-
-.btn:hover .btn-arrow {
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   HERO: ASYMMETRIC 58 / 42 SPLIT
-   Left: Text, badges, CTA, quick proof.
-   Right: Live System Dashboard / Telemetry Widget.
-   ========================================================================== */
-
-.hero {
-  padding: 80px 0 65px;
-}
-
-.hero-split {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  align-items: center;
-  gap: 56px;
-}
-
-/* Left Hero Column */
-.hero-col-content {
-  text-align: left;
-}
-
-.hero-badges-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 22px;
-  flex-wrap: wrap;
-}
-
-.badge-pill-tech {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-blue);
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  padding: 5px 12px;
-  border-radius: 4px;
-}
-
-.badge-pill-exp {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
-  padding: 5px 12px;
-  border-radius: 4px;
-}
-
-.hero-title {
-  font-size: 3.5rem;
-  font-weight: 900;
-  margin-bottom: 22px;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-}
-
-.hero-title .highlight {
-  color: #fff;
-  background: linear-gradient(135deg, #ffffff 30%, var(--accent-blue) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-desc {
-  font-size: 1.15rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: 34px;
-  max-width: 600px;
-}
-
-.hero-desc strong {
-  color: #fff;
-}
-
-.hero-cta-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-bottom: 40px;
-  flex-wrap: wrap;
-}
-
-.hero-sla {
-  display: flex;
-  flex-direction: column;
-}
-
-.sla-val {
-  font-family: var(--font-mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--accent-emerald);
-}
-
-.sla-lbl {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-/* Mini Metrics Ticker under CTA */
-.hero-mini-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.mini-stat {
-  display: flex;
-  flex-direction: column;
-}
-
-.mini-num {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #fff;
-  line-height: 1.1;
-}
-
-.mini-lbl {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-/* Right Hero Column: Live Telemetry Dashboard Widget */
-.hero-col-telemetry {
-  position: relative;
-}
-
-.telemetry-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(59, 130, 246, 0.08);
-  position: relative;
-}
-
-.telemetry-header {
-  background: #121722;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.telemetry-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.pulsing-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 10px var(--accent-emerald);
-}
-
-.telemetry-tag {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--accent-blue);
-  background: rgba(59, 130, 246, 0.1);
-  padding: 2px 8px;
-  border-radius: 3px;
-}
-
-.telemetry-body {
-  padding: 22px;
-}
-
-.telemetry-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 14px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  margin-bottom: 10px;
-  transition: var(--transition);
-}
-
-.telemetry-row:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.row-label {
-  display: flex;
-  flex-direction: column;
-}
-
-.row-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #fff;
-}
-
-.row-sub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-}
-
-.row-badge {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.badge-green {
-  background: rgba(16, 185, 129, 0.12);
-  color: var(--accent-emerald);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-}
-
-.badge-blue {
-  background: rgba(59, 130, 246, 0.12);
-  color: var(--accent-blue);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-}
-
-.telemetry-footer-bar {
-  background: #090c12;
-  padding: 16px 22px;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.footer-bar-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.f-title {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #fff;
-}
-
-.f-sub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.btn-telemetry-go {
-  background: #1e293b;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 7px 14px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  transition: var(--transition);
-}
-
-.btn-telemetry-go:hover {
-  background: var(--accent-blue);
-  border-color: var(--accent-blue);
-}
-
-/* ==========================================================================
-   SECTION 2: ASYMMETRIC STICKY SIDEBAR + SCROLLING GRID
-   Left: Sticky Context Box (Why Scale With Us)
-   Right: 6 Infrastructure Cards
-   ========================================================================== */
-
-.infra-section {
-  padding: 80px 0;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.infra-layout {
-  display: grid;
-  grid-template-columns: 0.85fr 1.4fr;
-  align-items: flex-start;
-  gap: 50px;
-}
-
-/* Left Sticky Context Column */
-.infra-sticky-col {
-  position: sticky;
-  top: 90px;
-  text-align: left;
-}
-
-.section-tag {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--accent-blue);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.infra-sticky-col h2 {
-  font-size: 2.6rem;
-  margin-bottom: 18px;
-  line-height: 1.15;
-}
-
-.infra-sticky-col p {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  margin-bottom: 28px;
-}
-
-.guarantee-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-blue);
-  padding: 18px 20px;
-  border-radius: var(--radius-sm);
-}
-
-.guarantee-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 6px;
-}
-
-.guarantee-text {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* Right Cards Grid (2 columns) */
-.infra-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-
-.infra-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 26px 22px;
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition);
-}
-
-.infra-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: var(--bg-card-hover);
-  transform: translateY(-2px);
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.card-num {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--accent-blue);
-}
-
-.card-dept {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 2px 8px;
-  border-radius: 4px;
-  color: var(--text-muted);
-}
-
-.infra-card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 10px;
-}
-
-.infra-card p {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  flex-grow: 1;
-}
-
-.card-advantage {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-subtle);
-  font-size: 0.78rem;
-  color: var(--accent-emerald);
-  font-weight: 600;
-}
-
-/* ==========================================================================
-   SECTION 3: TIMELINE / WORKFLOW
-   Alternating Horizontal Step Progression
-   ========================================================================== */
-
-.workflow-section {
-  padding: 80px 0;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.workflow-header {
-  text-align: left;
-  max-width: 600px;
-  margin-bottom: 40px;
-}
-
-.workflow-header h2 {
-  font-size: 2.4rem;
-  margin-top: 6px;
-}
-
-.workflow-timeline {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  position: relative;
-}
-
-.step-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 30px 24px;
-  position: relative;
-  transition: var(--transition);
-}
-
-.step-card:hover {
-  border-color: rgba(59, 130, 246, 0.4);
-}
-
-.step-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
-.step-num-pill {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--accent-blue);
-  background: rgba(59, 130, 246, 0.1);
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-
-.step-time {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.step-card h4 {
-  font-size: 1.25rem;
-  margin-bottom: 10px;
-}
-
-.step-card p {
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-/* ==========================================================================
-   SECTION 4: ASYMMETRIC PARTNERSHIP CTA
-   Left: Proposal & value statement.
-   Right: Direct Button & Fast Track Pass.
-   ========================================================================== */
-
-.cta-section {
-  padding: 40px 0 90px;
-}
-
-.cta-box-asymmetric {
-  background: linear-gradient(135deg, #121824 0%, #0c1017 100%);
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  border-radius: var(--radius-lg);
-  padding: 50px 48px;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  align-items: center;
-  gap: 40px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-}
-
-.cta-left {
-  text-align: left;
-}
-
-.cta-tag {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--accent-blue);
-  letter-spacing: 0.08em;
-  display: block;
-  margin-bottom: 10px;
-}
-
-.cta-left h2 {
-  font-size: 2.5rem;
-  margin-bottom: 14px;
-}
-
-.cta-left p {
-  font-size: 1.05rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  max-width: 540px;
-  margin-bottom: 20px;
-}
-
-.cta-checks {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-}
-
-.cta-checks span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.cta-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-}
-
-.cta-right .btn-lg {
-  width: 100%;
-  max-width: 340px;
-  padding: 18px 24px;
-}
-
-.direct-contact-hint {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-}
-
-/* Footer */
-.footer {
-  border-top: 1px solid var(--border-subtle);
-  background: #06080b;
-  padding: 38px 0;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-title {
-  font-size: 0.95rem;
-  font-weight: 800;
-}
-
-.footer-copy {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-top: 6px;
-}
-
-.footer-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
-}
-
-.footer-contact-label {
-  color: var(--text-muted);
-}
-
-.footer-link {
-  color: var(--accent-blue);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.footer-link:hover {
-  text-decoration: underline;
-}
-
-/* ==========================================================================
-   FLAWLESS RESPONSIVE ADAPTATION (Laptops, Tablets, Smartphones)
-   ========================================================================== */
-
-/* Laptops / Desktops Medium (max-width: 1100px) */
-@media (max-width: 1100px) {
-  .hero-split {
-    grid-template-columns: 1.15fr 1fr;
-    gap: 36px;
-  }
-  .hero-title {
-    font-size: 3rem;
-  }
-  .infra-layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-  .infra-sticky-col {
-    position: static;
-  }
-  .cta-box-asymmetric {
-    grid-template-columns: 1fr;
-    padding: 38px 30px;
-  }
-  .cta-right {
-    align-items: flex-start;
-  }
-  .cta-right .btn-lg {
-    max-width: 100%;
-  }
-}
-
-/* Tablets (max-width: 768px) */
-@media (max-width: 768px) {
-  .hero {
-    padding: 50px 0 40px;
-  }
-  .hero-split {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-  .hero-title {
-    font-size: 2.5rem;
-  }
-  .infra-cards-grid {
-    grid-template-columns: 1fr;
-  }
-  .workflow-timeline {
-    grid-template-columns: 1fr;
-  }
-  .cta-box-asymmetric {
-    padding: 32px 20px;
-  }
-  .cta-left h2 {
-    font-size: 2rem;
-  }
-}
-
-/* Smartphones (max-width: 480px) */
-@media (max-width: 480px) {
-  .container {
-    padding: 0 16px;
-  }
-  .header {
-    padding: 12px 0;
-  }
-  .header-status {
-    display: none;
-  }
-  .hero-title {
-    font-size: 2.1rem;
-    line-height: 1.1;
-  }
-  .hero-desc {
-    font-size: 1rem;
-  }
-  .hero-cta-wrapper {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-  }
-  .hero-cta-wrapper .btn-lg {
-    width: 100%;
-  }
-  .hero-mini-metrics {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .infra-sticky-col h2 {
-    font-size: 2rem;
-  }
-  .cta-left h2 {
-    font-size: 1.75rem;
-  }
-  .cta-right .btn-lg {
-    width: 100%;
-  }
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 16px;
-  }
-}
-  </style>
-</head>
-<body>
-  <!-- Ambient background lighting and grid -->
-  <div class="ambient-light"></div>
-  <div class="ambient-light-2"></div>
-  <div class="bg-grid"></div>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="logo">
-        <span class="logo-badge">PG</span>
-        <div class="logo-info">
-          <span class="logo-name">PANTHEON GROUP</span>
-          <span class="logo-tag">Performance Media Buying</span>
-        </div>
-      </div>
-
-      <div class="header-status">
-        <span class="status-indicator"></span>
-        <span class="status-label">STATUS: <strong>ACCEPTING OFFERS</strong></span>
-      </div>
-
-      <div class="header-cta">
-        <!-- Ссылка на вашего Telegram-бота -->
-        <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-          <span>Связаться в боте</span>
-          <span class="btn-arrow">→</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero Section: Dynamic Asymmetric 58 / 42 Split -->
-    <section class="hero">
-      <div class="container">
-        
-        <div class="hero-split">
-          
-          <!-- Left Column: Clear Value Prop, Badges, CTA -->
-          <div class="hero-col-content">
-            
-            <div class="hero-badges-row">
-              <span class="badge-pill-tech">B2B TRAFFIC CLUSTER // GOOGLE ADS</span>
-              <span class="badge-pill-exp">5+ лет в рынке</span>
-            </div>
-
-            <h1 class="hero-title">
-              ВСЕ ВИДЯТ РЕКЛАМУ. <br>
-              <span class="highlight">МЫ ДАЁМ РЕЗУЛЬТАТ.</span>
-            </h1>
-
-            <p class="hero-desc">
-              Закрытая performance-команда со своей <strong>инфраструктурой полного цикла в Google Ads</strong>. 
-              Заливаем и выкупаем трафик под ключ: от трастовых агентских кабинетов и клоакинга 
-              до адаптивных Telegram-воронок с высоким конвертом.
-            </p>
-
-            <div class="hero-cta-wrapper">
-              <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary">
-                <span>ОБСУДИТЬ ОФФЕР В TELEGRAM БОТЕ</span>
-                <span class="btn-arrow">→</span>
-              </a>
-
-              <div class="hero-sla">
-                <span class="sla-val">⚡ Ответ до 15 минут</span>
-                <span class="sla-lbl">Прямая связь с тимлидом</span>
-              </div>
-            </div>
-
-            <!-- Mini Metrics Grid Under CTA -->
-            <div class="hero-mini-metrics">
-              <div class="mini-stat">
-                <span class="mini-num" data-counter="500">0</span>
-                <span class="mini-lbl">K+ кликов / сут</span>
-              </div>
-              <div class="mini-stat">
-                <span class="mini-num">2–4 ч</span>
-                <span class="mini-lbl">Старт сплит-теста</span>
-              </div>
-              <div class="mini-stat">
-                <span class="mini-num">USDT</span>
-                <span class="mini-lbl">Daily / Net-3</span>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Right Column: Live Telemetry / System Status Monitor -->
-          <div class="hero-col-telemetry">
-            <div class="telemetry-card">
-              
-              <div class="telemetry-header">
-                <div class="telemetry-title">
-                  <span class="pulsing-dot"></span>
-                  <span>INFRASTRUCTURE STATUS</span>
-                </div>
-                <span class="telemetry-tag">ACTIVE 24/7</span>
-              </div>
-
-              <div class="telemetry-body">
-                
-                <div class="telemetry-row">
-                  <div class="row-label">
-                    <span class="row-name">Google Farm Factory</span>
-                    <span class="row-sub">Трастовые агентские аккаунты</span>
-                  </div>
-                  <span class="row-badge badge-green">LIVE // RESERVE</span>
-                </div>
-
-                <div class="telemetry-row">
-                  <div class="row-label">
-                    <span class="row-name">TDS & Cloaking Shield</span>
-                    <span class="row-sub">Keitaro S2S / Чистый трафик</span>
-                  </div>
-                  <span class="row-badge badge-green">99.8% CLEAN</span>
-                </div>
-
-                <div class="telemetry-row">
-                  <div class="row-label">
-                    <span class="row-name">Telegram Funnels & Bots</span>
-                    <span class="row-sub">Свои прокладки и прогрев</span>
-                  </div>
-                  <span class="row-badge badge-blue">HIGH CR</span>
-                </div>
-
-                <div class="telemetry-row">
-                  <div class="row-label">
-                    <span class="row-name">Active Formats</span>
-                    <span class="row-sub">Search PPC, YouTube, PMax, UAC</span>
-                  </div>
-                  <span class="row-badge badge-blue">SCALABLE</span>
-                </div>
-
-              </div>
-
-              <div class="telemetry-footer-bar">
-                <div class="footer-bar-info">
-                  <span class="f-title">Свободные капы доступны</span>
-                  <span class="f-sub">Готовы принять бриф прямо сейчас</span>
-                </div>
-                <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn-telemetry-go">
-                  Запустить →
-                </a>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Section 2: Asymmetric Layout (Sticky Left Sidebar + 6 Cards on Right) -->
-    <section class="infra-section">
-      <div class="container">
-        
-        <div class="infra-layout">
-          
-          <!-- Sticky Left Context -->
-          <div class="infra-sticky-col">
-            <span class="section-tag">// ИНХАУС-ДЕПАРТАМЕНТЫ</span>
-            <h2>СОБСТВЕННАЯ ИНФРАСТРУКТУРА GOOGLE ADS</h2>
-            <p>
-              Мы не зависим от капризов модерации и внешних поставщиков. 
-              Каждый этап работы закрыт профильным отделом, что гарантирует стабильный спенд и объемы без зависаний.
-            </p>
-
-            <div class="guarantee-box">
-              <div class="guarantee-title">Закрытый B2B регламент</div>
-              <div class="guarantee-text">
-                Работаем с рекламодателями и партнерскими сетями без посредников. Прозрачные сверки и персональные ставки.
-              </div>
-            </div>
-          </div>
-
-          <!-- Scrolling 6 Pillar Cards on Right -->
-          <div class="infra-cards-grid">
-            
-            <div class="infra-card">
-              <div class="card-top">
-                <span class="card-num">01 / FARM</span>
-                <span class="card-dept">FARM FACTORY</span>
-              </div>
-              <h3>ФЕРМА АККАУНТОВ</h3>
-              <p>
-                Собственная ферма трастовых сетапов и агентских аккаунтов. Держим спенд даже в моменты жестких системных штормов Google.
-              </p>
-              <div class="card-advantage">✓ Постоянный резерв мощностей</div>
-            </div>
-
-            <div class="infra-card">
-              <div class="card-top">
-                <span class="card-num">02 / TECH</span>
-                <span class="card-dept">DEV & SECURITY</span>
-              </div>
-              <h3>ТЕХНИЧЕСКИЙ ОТДЕЛ</h3>
-              <p>
-                Инхаус white-страницы, TDS-маршрутизация, продвинутый клоакинг и интеграция S2S Postback через Keitaro с фильтрацией ботов.
-              </p>
-              <div class="card-advantage">✓ 0% расхождения в трекинге</div>
-            </div>
-
-            <div class="infra-card">
-              <div class="card-top">
-                <span class="card-num">03 / FUNNEL</span>
-                <span class="card-dept">CONVERSION</span>
-              </div>
-              <h3>TG-ВОРОНКИ & БОТЫ</h3>
-              <p>
-                Разрабатываем посадочные прокладки и Telegram-ботов с высокой конверсией, которые моментально дожимают и удерживают лида.
-              </p>
-              <div class="card-advantage">✓ Максимальный Retention & LTV</div>
-            </div>
-
-            <div class="infra-card">
-              <div class="card-top">
-                <span class="card-num">04 / BUYING</span>
-                <span class="card-dept">MEDIA BUYING</span>
-              </div>
-              <h3>ВСЕ ФОРМАТЫ GOOGLE</h3>
-              <p>
-                Поисковый трафик (Search PPC), видео-кампании YouTube, алгоритмический Performance Max и мобильный In-App (UAC).
-              </p>
-              <div class="card-advantage">✓ Залив под любые KPI рекла</div>
-            </div>
-
-            <div class="infra-card">
-              <div class="card-top">
-                <span class="card-num">05 / SCALE</span>
-                <span class="card-dept">CAPACITY</span>
-              </div>
-              <h3>НЕОГРАНИЧЕННЫЕ КАПЫ</h3>
-              <p>
-                Если связка подтверждает окупаемость, готовы масштабировать объемы x5–x10 в кратчайшие сроки без просадки качества трафика.
-              </p>
-              <div class="card-advantage">✓ Выкупаем любые объемы</div>
-            </div>
-
-            <div class="infra-card">
-              <div class="card-top">
-                <span class="card-num">06 / FINANCE</span>
-                <span class="card-dept">FINANCIAL DESK</span>
-              </div>
-              <h3>ФИНАНСОВАЯ ДИСЦИПЛИНА</h3>
-              <p>
-                Своевременные выплаты без задержек: USDT (TRC20, ERC20), Wire или Capitalist. Модели CPA, CPL, RevShare.
-              </p>
-              <div class="card-advantage">✓ Расчеты Daily / Net-3 / Net-7</div>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Section 3: Process Workflow -->
-    <section class="workflow-section">
-      <div class="container">
-        
-        <div class="workflow-header">
-          <span class="section-tag">// РЕГЛАМЕНТ РАБОТЫ</span>
-          <h2>КАК ПРОИСХОДИТ ЗАПУСК</h2>
-        </div>
-
-        <div class="workflow-timeline">
-          
-          <div class="step-card">
-            <div class="step-header">
-              <span class="step-num-pill">ШАГ 01</span>
-              <span class="step-time">5–10 минут</span>
-            </div>
-            <h4>Бриф оффера</h4>
-            <p>Переходите в Telegram-бота, выбираете вашу вертикаль, целевое ГЕО и требуемый формат трафика.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-header">
-              <span class="step-num-pill">ШАГ 02</span>
-              <span class="step-time">до 15 минут</span>
-            </div>
-            <h4>Согласование капы</h4>
-            <p>Тимлид выходит на связь, согласует стартовые лимиты, ставку и передает ссылки для настройки Postback.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-header">
-              <span class="step-num-pill">ШАГ 03</span>
-              <span class="step-time">2–4 часа</span>
-            </div>
-            <h4>Тест и масштаб</h4>
-            <p>Запуск кампании. По итогам 24–48 часов сводим стату и переходим к бесперебойному масштабированию.</p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Section 4: Asymmetric Partnership CTA Box -->
-    <section class="cta-section">
-      <div class="container">
-        
-        <div class="cta-box-asymmetric">
-          
-          <div class="cta-left">
-            <span class="cta-tag">B2B ПАРТНЁРСТВО // ЗАКРЫТЫЙ КЛАСТЕР</span>
-            <h2>ГОТОВЫ ОБСУДИТЬ УСЛОВИЯ И КАПЫ?</h2>
-            <p>
-              Напишите нам напрямую через Telegram-бота. Передайте параметры вашего оффера 
-              и получите персональные условия и доступ к мощностям команды.
-            </p>
-            <div class="cta-checks">
-              <span>✓ Быстрый старт за 2–4 часа</span>
-              <span>✓ Без бюрократии</span>
-              <span>✓ Конфиденциальность</span>
-            </div>
-          </div>
-
-          <div class="cta-right">
-            <a href="https://t.me/pg_performance_team_bot" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-primary">
-              <span>ПЕРЕЙТИ В TELEGRAM БОТА</span>
-              <span class="btn-arrow">→</span>
-            </a>
-            <span class="direct-contact-hint">Официальный бот: @pg_performance_team_bot</span>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-  </main>
-
-  <!-- Clean Corporate Footer -->
-  <footer class="footer">
-    <div class="container footer-content">
-      <div class="footer-left">
-        <div class="logo">
-          <span class="logo-badge">PG</span>
-          <span class="footer-title">PANTHEON GROUP</span>
-        </div>
-        <p class="footer-copy">© 2026 PANTHEON GROUP. Performance Media Buying & Infrastructure. Все права защищены.</p>
-      </div>
-
-      <div class="footer-right">
-        <span class="footer-contact-label">Прямой контакт:</span>
-        <a href="https://t.me/pg_performance_team_bot" target="_blank" class="footer-link">@pg_performance_team_bot</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Counter animation script -->
-  <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const counters = document.querySelectorAll('[data-counter]');
-  counters.forEach(counter => {
-    const target = +counter.getAttribute('data-counter');
-    let count = 0;
-    const step = Math.max(5, Math.floor(target / 40));
-
-    const updateCounter = () => {
-      count += step;
-      if (count < target) {
-        counter.innerText = count + 'K+';
-        setTimeout(updateCounter, 25);
-      } else {
-        counter.innerText = target + 'K+';
-      }
-    };
-    updateCounter();
-  });
-});
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- SEO -->
+    <title>KOTEL HR — B2B подбор байеров, тимлидов и Dev в iGaming</title>
+    <meta
+      name="description"
+      content="B2B рекрутинговое агентство для владельцев iGaming-команд, гемблинг/беттинг ПП и прямых казино-продуктов. Найдем и проверим специалистов в ваш штат от 5 дней."
+    />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph (соцсети) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KOTEL HR — B2B подбор байеров, тимлидов и Dev в iGaming" />
+    <meta
+      property="og:description"
+      content="Подбор проверенных iGaming-специалистов и сборка гемблинг-команд под ключ для владельцев бизнесов и прямых рекламодателей."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://hrkotel.sbs/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KOTEL HR — B2B подбор байеров, тимлидов и Dev в iGaming" />
+    <meta
+      name="twitter:description"
+      content="B2B рекрутинговое агентство для iGaming-работодателей. Наем байеров и команд в ваш штат с проверкой статов."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Canonical (SEO) -->
+    <link rel="canonical" href="https://hrkotel.sbs/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <!-- Шрифты Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ============================================================
+         META PIXEL & ДИНАМИЧЕСКИЙ ПИКСЕЛЬ + CONVERSIONS API (CAPI)
+         ============================================================ -->
+    <script>
+      (function() {
+        // Конфигурация по умолчанию
+        const DEFAULT_PIXEL_ID = "4630588717200106";
+        const FB_ACCESS_TOKEN = "EAGUJi76ztAoBS2JnQIGWWp1s70jVEOfbmK3l9U0LwS4KXEjtqvoWy8FoPLuBCZBC0VTPMl3Go6qjpZB3dq6I1RbXq61YoZCQaUgBMVTQJDDjfZCLzKd9rFpQUWHfV9XhyGEs2eSX4fTJv3BBz2ifN6fee4ngoM44gLKFbxP5BqDQHT65X9jW1jC8LedI8QZDZD";
+
+        // 1. Определение динамического пикселя из параметров URL (?pixel=..., ?fb_pixel=..., ?pixel_id=..., ?fbpixel=...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlPixel = urlParams.get('pixel') || 
+                         urlParams.get('fb_pixel') || 
+                         urlParams.get('pixel_id') || 
+                         urlParams.get('fbpixel') || 
+                         urlParams.get('fb');
+
+        let activePixelId = DEFAULT_PIXEL_ID;
+        if (urlPixel && urlPixel.trim() !== '') {
+          activePixelId = urlPixel.trim();
+          try {
+            localStorage.setItem('kotel_dynamic_pixel', activePixelId);
+          } catch(e) {}
+        } else {
+          try {
+            const cachedPixel = localStorage.getItem('kotel_dynamic_pixel');
+            if (cachedPixel) activePixelId = cachedPixel;
+          } catch(e) {}
+        }
+
+        // Экспортируем глобально
+        window.FB_PIXEL_ID = activePixelId;
+        window.FB_ACCESS_TOKEN = FB_ACCESS_TOKEN;
+
+        // 2. Инициализация базового кода Meta Pixel
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+
+        // Инициализируем активный пиксель
+        fbq('init', activePixelId);
+        fbq('track', 'PageView');
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Meta Pixel noscript fallback (в body по стандарту HTML5) -->
+    <noscript>
+      <img height="1" width="1" style="display:none"
+           src="https://www.facebook.com/tr?id=4630588717200106&ev=PageView&noscript=1" />
+    </noscript>
+    <div id="root"></div>
+
+    <!-- ============================================================
+         МОМЕНТАЛЬНЫЙ ОТБИВ: GOOGLE APPS SCRIPT + ДИНАМИЧЕСКИЙ LEAD (CAPI + FBQ)
+         ============================================================ -->
+    <script>
+      (function() {
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9lZ0hWeVrRqKzSFAInoEEzgcAxhAXHyYXnlCZYZ1Tb0PnesriFR7Sif9aSRAhgJuF6g/exec";
+
+        // Хеширование SHA-256 для Meta Conversions API (CAPI)
+        async function sha256(message) {
+          if (!message) return '';
+          try {
+            const msgBuffer = new TextEncoder().encode(message.trim().toLowerCase());
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+          } catch(e) {
+            return '';
+          }
+        }
+
+        // Отправка события в Meta Conversions API (серверный отбив)
+        async function sendMetaCAPI(eventName, eventId, email, customData) {
+          try {
+            const pixelId = window.FB_PIXEL_ID || "4630588717200106";
+            const token = window.FB_ACCESS_TOKEN;
+            if (!token) return;
+
+            const hashedEmail = email ? await sha256(email) : '';
+            const capiBody = {
+              data: [
+                {
+                  event_name: eventName,
+                  event_time: Math.floor(Date.now() / 1000),
+                  action_source: "website",
+                  event_source_url: window.location.href,
+                  event_id: eventId,
+                  user_data: {
+                    client_user_agent: navigator.userAgent,
+                    ...(hashedEmail ? { em: [hashedEmail] } : {})
+                  },
+                  custom_data: customData || {}
+                }
+              ]
+            };
+
+            fetch(`https://graph.facebook.com/v19.0/${pixelId}/events?access_token=${token}`, {
+              method: 'POST',
+              mode: 'cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(capiBody)
+            }).catch(function() {});
+          } catch(err) {
+            console.warn('CAPI error:', err);
+          }
+        }
+
+        // Экспортируем CAPI отправку для модулей React
+        window.sendMetaCAPI = sendMetaCAPI;
+
+        // Запоминаем, на какую именно кнопку/карточку кликнул клиент перед открытием окна
+        let lastClickedTrigger = "";
+        document.addEventListener('click', function(e) {
+          const btn = e.target.closest('button, a');
+          if (btn && btn.type !== 'submit') {
+            const card = btn.closest('div[class*="card"], section, article') || btn.parentElement;
+            const cardTitle = card ? (card.querySelector('h2, h3, h4')?.innerText || '') : '';
+            const btnText = btn.innerText.trim();
+            if (btnText && !btnText.includes('Отправить')) {
+              lastClickedTrigger = cardTitle ? `${cardTitle} (${btnText})` : btnText;
+            }
+          }
+        });
+
+        // Защита от дублей отправки
+        let lastSentPayload = "";
+        let lastSentTime = 0;
+
+        // Перехватываем отправку форм как надежный fallback (только если форма не обработана React)
+        document.addEventListener('submit', async function(e) {
+          const form = e.target;
+          if (!form || form.tagName !== 'FORM') return;
+
+          // Если форма уже обработана компонентом React через preventDefault, пропускаем дублирование
+          if (e.defaultPrevented) return;
+
+          let tg = "", email = "";
+          let optionsList = [];
+          let customTextList = [];
+
+          // 1. Точное определение блока: сначала из data-block-name, затем fallback
+          const formBlockName = form.getAttribute('data-block-name') || form.dataset.blockName;
+          const container = form.closest('[class*="modal"], [id*="modal"], section, div[class*="block"], div[class*="box"]') || form.parentElement;
+          const blockHeading = formBlockName || container?.querySelector('h1, h2, h3, h4')?.innerText?.trim() || "Форма на сайте";
+          const blockSource = formBlockName ? formBlockName : (lastClickedTrigger ? `${blockHeading} ← [${lastClickedTrigger}]` : blockHeading);
+
+          // 2. Если это блок с Конфигуратором (Рецептом) — забираем выбранные плашки
+          if (container) {
+            container.querySelectorAll('*').forEach(el => {
+              if (el.children.length === 0 && el.innerText && el.innerText.includes('РЕЦЕПТ:')) {
+                optionsList.push(el.parentElement.innerText.replace('🔥 Готово к варке', '').trim());
+              }
+            });
+          }
+
+          // 3. Проходим по полям формы с разделением Email и Telegram
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          const fields = form.querySelectorAll('input, textarea, select');
+          fields.forEach((field, index) => {
+            if (field.type === 'submit' || field.type === 'button' || field.type === 'hidden') return;
+            if ((field.type === 'checkbox' || field.type === 'radio') && !field.checked) return;
+
+            const val = field.value.trim();
+            if (!val) return;
+
+            const labelEl = field.closest('label') || field.previousElementSibling;
+            const fieldLabel = (
+              labelEl?.innerText || 
+              field.placeholder || 
+              field.name || 
+              field.id || 
+              `Поле ${index + 1}`
+            ).replace('*', '').trim();
+
+            const fieldName = (field.name || '').toLowerCase();
+            const fieldType = (field.type || '').toLowerCase();
+            const checkStr = (fieldLabel + " " + fieldType + " " + fieldName).toLowerCase();
+
+            // Если значение само по себе является email
+            if (emailRegex.test(val)) {
+              if (!email) email = val;
+              return;
+            }
+
+            // Раскладываем по смыслу:
+            if (fieldType === 'email' || checkStr.includes('email') || checkStr.includes('почт') || checkStr.includes('@company')) {
+              if (!email) email = val;
+            } else if (fieldName === 'telegram' || checkStr.includes('telegram') || checkStr.includes('@username') || checkStr.includes('телеграм') || checkStr.includes('tg')) {
+              if (!tg) tg = val;
+            } else if (field.tagName === 'SELECT') {
+              optionsList.push(`${fieldLabel}: ${val}`);
+            } else {
+              customTextList.push(`${fieldLabel}: ${val}`);
+            }
+          });
+
+          // Проверка на заполненность контакта
+          if (!tg && !email) return;
+
+          const now = Date.now();
+          const currentSignature = tg + "|" + email + "|" + blockSource;
+          if (currentSignature === lastSentPayload && (now - lastSentTime) < 3000) {
+            return;
+          }
+          lastSentPayload = currentSignature;
+          lastSentTime = now;
+
+          const eventId = "lead_" + now + "_" + Math.floor(Math.random() * 100000);
+
+          const payload = {
+            block_source: blockSource,
+            source: blockSource,
+            tg: tg,
+            telegram: tg,
+            email: email,
+            selected_options: [...new Set(optionsList)].join(" | "),
+            custom_text: customTextList.join("\n"),
+            utm: window.location.search ? decodeURIComponent(window.location.search.substring(1)) : "Прямой заход",
+            url: window.location.href,
+            pageUrl: window.location.href,
+            pixel_id: window.FB_PIXEL_ID || "4630588717200106",
+            event_id: eventId,
+            timestamp: new Date().toISOString()
+          };
+
+          // Резервная копия в localStorage
+          try {
+            const leads = JSON.parse(localStorage.getItem('kotel_leads') || '[]');
+            leads.push(payload);
+            localStorage.setItem('kotel_leads', JSON.stringify(leads));
+          } catch(e) {}
+
+          // Отправка в Google Apps Script
+          fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(function() {});
+
+          // Отбив в Meta Pixel (Client-Side)
+          if (typeof fbq === 'function') {
+            fbq('track', 'Lead', {
+              content_name: blockSource,
+              currency: 'USD',
+              value: 0
+            }, { eventID: eventId });
+          }
+
+          // Отбив в Meta Conversions API (CAPI)
+          sendMetaCAPI('Lead', eventId, email, {
+            content_name: blockSource,
+            telegram: tg,
+            selected_options: payload.selected_options
+          });
+
+        }, false);
+      })();
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
